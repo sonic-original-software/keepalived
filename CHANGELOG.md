@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## 0.3.0 - 2026-12-06
+#### Features
+- build from source - (4e57c97) - Nathan Blair
+#### Continuous Integration
+- include the CI workflow as well again - (6595820) - Nathan Blair
+
+- - -
+
 ## 0.2.0 - 2026-12-06
 #### Features
 - try the github-builder docker action - (5c618c9) - Nathan Blair
