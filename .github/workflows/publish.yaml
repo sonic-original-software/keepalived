@@ -1,0 +1,33 @@
+name: Publish Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        required: true
+        description: Version of keepalived to build, tag, and push
+        type: string
+        default: 2.4.3
+
+jobs:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    with:
+      output: image
+      push: true
+      platforms: linux/amd64,linux/arm64
+      sbom: true
+      build-args: |
+        VERSION=${{ inputs.version }}
+      meta-images: ghcr.io/${{ github.repository }}
+      meta-tags: |
+        type=raw,value=${{ inputs.version }}
+    secrets:
+      registry-auths: |
+        - registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
