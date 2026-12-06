@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## 0.1.1 - 2026-12-06
+#### Bug Fixes
+- clean up image baking and releasing - (afcf448) - Nathan Blair
+
+- - -
+
 ## 0.1.0 - 2026-12-06
 #### Features
 - initial release - (cd182da) - Nathan Blair
