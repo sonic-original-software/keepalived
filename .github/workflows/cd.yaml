@@ -56,12 +56,12 @@ jobs:
           OUTPUT_PARAMS: type=image,push=true,push-by-digest=true,name-canonical=true
           GH_APP_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
-          targets: cd
+          targets: default
           set: |
             *.platform=${{ matrix.platform }}
             *.cache-from=type=gha,scope=${{ matrix.platform }}
             *.cache-to=type=gha,mode=max,scope=${{ matrix.platform }}
-            _main.output=name=${{ env.REGISTRY_URL }},${{ env.OUTPUT_PARAMS }}
+            default.output=name=${{ env.REGISTRY_URL }},${{ env.OUTPUT_PARAMS }}
           provenance: mode=max
           sbom: true
 
@@ -70,7 +70,7 @@ jobs:
         env:
           METADATA: ${{ steps.bake.outputs.metadata }}
         run: |
-          digest=$(echo "${METADATA}" | jq -r ".\"_main\".\"containerimage.digest\"")
+          digest=$(echo "${METADATA}" | jq -r ".\"default\".\"containerimage.digest\"")
           echo "digest=${digest}" >> "${GITHUB_OUTPUT}"
 
   merge:
