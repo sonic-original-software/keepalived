@@ -1,7 +1,7 @@
 FROM alpine:3 AS base
 
 FROM base AS install
-RUN apk update && apk upgrade && apk add --no-cache keepalived
+RUN apk update && apk upgrade --no-cache && apk add --no-cache keepalived
 
 
 FROM install AS rootfs
