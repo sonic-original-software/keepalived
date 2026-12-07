@@ -33,6 +33,9 @@ WORKDIR ${SRC_DIR}/keepalived-${VERSION}
 
 FROM prep AS configure
 RUN ./configure \
+    --disable-systemd \
+    --with-init=openrc \
+    --enable-json \
     --enable-ldflags=-static \
     --disable-iptables
 
